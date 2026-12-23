@@ -1,23 +1,11 @@
 using System.Collections;
 using UnityEngine;
 
-public class BeerPlacer : MonoBehaviour
+public class BeerPlacer : TimedObjectPlacer
 {
-    public GameObject beerPrefab;
-
-    public void Update()
+    public void Start()
     {
-        StartCoroutine(CountdownUntilCreation());
+        maximumSecondsToWait = GameParameters.BeerMaximumSecondsToWait;
+        minimumSecondsToWait = GameParameters.BeerMinimumSecondsToWait;
     }
-
-    IEnumerator CountdownUntilCreation()
-    {
-        yield return new WaitForSeconds(3f);
-        Place();
-    }
-    public void Place()
-    {
-        Instantiate(beerPrefab, SpawnTools.RandomLocationWorldSpace(), Quaternion.identity);
-    }
-    
 }
